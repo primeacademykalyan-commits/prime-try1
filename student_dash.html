@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Student Portal | Prime Academy</title>
+    <link rel="stylesheet" href="teacher.css">
+</head>
+
+<body>
+    <div id="logout-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <h3>Confirm Logout</h3>
+        <p>Are you sure you want to end your session?</p>
+        <div class="modal-actions">
+            <button id="cancel-logout" class="btn-secondary">Cancel</button>
+            <button id="confirm-logout" class="btn-danger">Logout</button>
+        </div>
+    </div>
+</div>
+
+    <div class="mobile-header">
+        <div class="logo">PRIME<span>ACADEMY</span></div>
+        <button id="menu-toggle">☰</button>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>ACADEMY</span></div>
+                <nav>
+                    <a href="student_dash.html" class="active">Dashboard</a>
+                    <a href="student_attendance.html">My Attendance</a>
+                    <a href="student_assignments.html">My Assignments</a>
+                </nav>
+            </div>
+            <div class="bottom-section">
+                <button type="button" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-flex">
+                    <div>
+                        <h1>Welcome, Student</h1>
+                        <p>Kalyan Branch • Grade 10</p>
+                    </div>
+                    <div class="current-date" id="display-date">Monday, May 11, 2026</div>
+                </div>
+            </header>
+
+            <div class="action-grid">
+                <div class="action-card primary" onclick="window.location.href='student_attendance.html'">
+                    <h3>📊 My Attendance</h3>
+                    <p>Check your presence and absence reports for this month.</p>
+                    <button class="btn-primary-small" style="pointer-events: auto;">View Report</button>
+                </div>
+
+                <div class="action-card primary" onclick="window.location.href='student_assignments.html'">
+                    <h3>📚 Homework</h3>
+                    <p>View assignments and homework shared by your teachers.</p>
+                    <button class="btn-primary-small" style="pointer-events: auto;">View Tasks</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Prime Academy</title>
+    <link rel="stylesheet" href="teacher.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #e7f1ff;
+            transition: transform 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #e7f1ff;
+            color: #0056b3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+        }
+        .contact-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #0056b3;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .contact-card p {
+            color: #718096;
+            margin-bottom: 10px;
+        }
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: #1a202c;
+        }
+                .contact-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #0056b3;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>A</span></div>
+                <nav>
+                    <a href="about_us.html">About Us</a>
+                    <a href="contact.html" class="active">Contact Us</a>
+                </nav>
+            </div>
+        
+        </aside>
+
+        <main class="main-content">
+            <header class="header-flex">
+                <div>
+                    <h1>Get in Touch</h1>
+                    <p>We are here to help you unlock your true potential.</p>
+                </div>
+            </header>
+
+            <div class="contact-container">
+                <div class="contact-card">
+                    <div class="icon-circle">📞</div>
+                    <h3>Call Us</h3>
+                    <p>Speak with our counselors for guidance.</p>
+                    <p><strong>8369567363 / 8355962539</strong></p>
+                    <a href="https://web.whatsapp.com/" class="contact-link">Call Now</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon-circle">✉️</div>
+                    <h3>Email Us</h3>
+                    <p>Send us your queries anytime.</p>
+                    <p><strong>primeacademykalyan@gmail.com</strong></p>
+                    <a href="mailto:primeacademykalyan@gmail.com" class="contact-link">Send Email</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="icon-circle">📍</div>
+                    <h3>Visit Us</h3>
+                    <p>Prime Academy Kalyan Branch</p>
+                    <p>Office no. 705, MOHAN TRIBECA, Kalyan West</p>
+                    <a href="https://www.google.com/maps/place/PRIME+ACADEMY/@19.2617134,73.1326387,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7976161343807:0xfab624af86934702!8m2!3d19.2617134!4d73.1352136!16s%2Fg%2F11v0_ff2cd?entry=ttu&g_ep=EgoyMDI2MDUxMi4wIKXMDSoASAFQAw%3D%3D">View on Maps</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <script src="teacher.js"></script>
+</body>
+</html>

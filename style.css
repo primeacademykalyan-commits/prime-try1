@@ -1,0 +1,178 @@
+:root {
+    /* Prime Academy Brand Colors */
+    --navy-blue: #000080;
+    --magenta: #8b008b;
+    --light-magenta: #fdf5fd;
+    --light-navy: #e6e6f2;
+    
+    /* Standard UI Colors */
+    --pure-white: #ffffff;
+    --text-dark: #1a202c;
+    --text-gray: #718096;
+    --bg-page: #f8f8fc;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* --- MODERN BACKGROUND (Matches Dashboard) --- */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-page);
+    background-image: 
+        radial-gradient(circle at top left, rgba(139, 0, 139, 0.08) 0%, transparent 40%), /* Magenta Glow */
+        radial-gradient(circle at bottom right, rgba(0, 0, 128, 0.06) 0%, transparent 50%), /* Navy Glow */
+        radial-gradient(rgba(0, 0, 128, 0.05) 1px, transparent 1px); /* Navy Dots */
+    background-size: 100% 100%, 100% 100%, 20px 20px;
+    padding: 20px;
+}
+
+/* --- LOGIN CARD --- */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 128, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.hidden { display: none !important; }
+
+/* Main Heading */
+h2 { 
+    color: var(--navy-blue); 
+    margin-bottom: 25px; 
+    font-size: 1.5rem; 
+    font-weight: 800;
+}
+
+/* --- FORM ELEMENTS --- */
+.input-group { 
+    text-align: left; 
+    margin-bottom: 20px; 
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-gray);
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e0;
+    background: #f8fafc;
+    transition: 0.3s;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--magenta);
+    background: var(--pure-white);
+    box-shadow: 0 0 0 3px rgba(139, 0, 139, 0.1);
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--magenta);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.btn-primary:hover { 
+    background: #6b006b; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 12px rgba(139, 0, 139, 0.2);
+}
+
+.btn-outline {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--magenta);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--magenta);
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--light-magenta);
+}
+
+/* --- ALERTS & TEXT --- */
+.error-text {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 15px;
+    font-weight: 600;
+    background: #fff5f5;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #fed7d7;
+}
+
+.footer-text { 
+    margin-top: 25px; 
+    color: var(--text-gray); 
+    font-size: 0.9rem; 
+}
+
+#to-about { 
+    color: var(--magenta); 
+    cursor: pointer; 
+    font-weight: 700; 
+    transition: 0.2s;
+}
+
+#to-about:hover {
+    text-decoration: underline;
+}
+
+/* --- TEST CREDENTIALS BOX --- */
+.test-credentials {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    text-align: left;
+}
+.test-credentials p { margin-bottom: 5px; }
+.test-credentials strong { color: var(--navy-blue); }
+.test-credentials code {
+    background: var(--light-navy);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--magenta);
+    font-weight: bold;
+}

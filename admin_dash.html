@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center | Prime Academy</title>
+    <link rel="stylesheet" href="teacher.css">
+    <style>
+        .admin-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; margin-top: 20px; }
+        .admin-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); border: 1px solid #e7f1ff; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #718096; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 0.95rem; }
+        .publish-btn { background: #0056b3; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; font-weight: 700; margin-top: 10px; }
+        .btn-action { padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; cursor: pointer; border: none; margin-right: 5px; }
+        .btn-reset { background: #e7f1ff; color: #0056b3; }
+        .btn-remove { background: #fed7d7; color: #c53030; }
+        .hidden { display: none !important; }
+        .sidebar nav a { cursor: pointer; }
+        .logout-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--white);
+    color: var(--primary-blue);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <div class="mobile-header">
+        <div class="logo">PRIME<span>ACADEMY</span></div>
+        <button id="menu-toggle">☰</button>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>ACADEMY</span></div>
+                <nav>
+                    <a class="tab-link active" data-target="section-dash">Admin Dashboard</a>
+                    <a class="tab-link" data-target="section-inbox">Support Inbox</a>
+                    <a class="tab-link" data-target="section-attendance">Master Attendance</a>
+                </nav>
+            </div>
+            <div class="bottom-section">
+                <button type="button" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header-flex">
+                <div>
+                    <h1>Admin Control Center</h1>
+                    <p>Kalyan Branch Management</p>
+                </div>
+                <div class="current-date" id="display-date">Loading...</div>
+            </header>
+
+            <div id="section-dash">
+                <div class="admin-grid">
+                    <section class="admin-card">
+                        <h2>📢 Staff Notice Board</h2>
+                        <form id="notice-form">
+                            <div class="form-group">
+                                <label>Notice Title</label>
+                                <input type="text" id="notice-title" placeholder="e.g., Staff Meeting" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea id="notice-message" rows="4" placeholder="Write to teachers..." required></textarea>
+                            </div>
+                            <button type="submit" class="publish-btn">Publish to Teacher Dash</button>
+                        </form>
+                    </section>
+
+                    <section class="admin-card">
+                        <h2>👤 User Enrollment</h2>
+                        <form id="user-form">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="form-group"><label>Full Name</label><input type="text" id="user-name" required /></div>
+                                <div class="form-group"><label>Role</label><select id="user-role"><option value="Student">Student</option><option value="Teacher">Teacher</option></select></div>
+                                <div class="form-group"><label>ID Number</label><input type="text" id="user-id" required /></div>
+                                <div class="form-group"><label>Set Password</label><input type="password" id="user-pass" required /></div>
+                            </div>
+                            <button type="submit" class="publish-btn" style="background: #2f855a">Create User</button>
+                        </form>
+                    </section>
+                </div>
+
+                <section class="admin-card" style="margin-top: 30px">
+                    <h2>System Roster</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Actions</th></tr></thead>
+                            <tbody id="admin-user-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+<div id="section-inbox" class="hidden">
+    <section class="admin-card">
+        <h2>📥 Teacher Support Requests</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>Type</th>
+                        <th>Subject</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-inbox-list">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+            <div id="section-attendance" class="hidden">
+                <section class="admin-card">
+                    <h2>📊 Master Attendance Records</h2>
+                    <p style="margin-bottom: 20px; color: #718096; font-size: 0.9rem;">Reviewing all teacher-submitted registers for the Kalyan branch.</p>
+                    <div id="master-history-list">
+                        </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <body>
+    <div id="logout-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <h3>Confirm Logout</h3>
+        <p>Are you sure you want to end your session?</p>
+        <div class="modal-actions">
+            <button id="cancel-logout" class="btn-secondary">Cancel</button>
+            <button id="confirm-logout" class="btn-danger">Logout</button>
+        </div>
+    </div>
+</div>
+
+    <script src="admin_logic.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Attendance Manager | Prime Academy</title>
+    <link rel="stylesheet" href="teacher.css">
+    <style>
+        /* Tab Navigation */
+        .tab-container { display: flex; gap: 10px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.5); padding: 5px; border-radius: 10px; width: fit-content; }
+        .tab-btn { padding: 10px 20px; border: none; background: transparent; color: var(--text-gray); font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .tab-btn.active { background: white; color: var(--primary-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+        /* Controls & Form */
+        .controls-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0, 86, 179, 0.05); border: 1px solid rgba(255, 255, 255, 0.5); }
+        .date-input { padding: 10px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 1rem; color: #2d3748; background: white; }
+        .save-btn { background: #2f855a; color: white; border: none; padding: 10px 25px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+
+        /* --- FIXED DROPDOWN LAYOUT --- */
+        .history-card { background: white; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .history-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px; cursor: pointer; transition: background 0.2s; }
+        .history-header:hover { background: #f8fafc; }
+
+        .history-summary-left { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
+        .history-date { font-weight: 700; color: var(--text-dark); font-size: 1.1rem; }
+        .history-stats-mini { font-size: 0.9rem; font-weight: 600; }
+
+        .history-details-right { display: none; text-align: right; border-left: 1px solid #edf2f7; padding-left: 25px; }
+        .history-details-right.expanded { display: block; }
+
+        .student-history-line { font-size: 0.95rem; margin-bottom: 4px; }
+        .status-present { color: #2f855a; font-weight: bold; margin-left: 8px; }
+        .status-absent { color: #c53030; font-weight: bold; margin-left: 8px; }
+
+        @media (max-width: 768px) {
+            .controls-bar { flex-direction: column; gap: 15px; text-align: center; }
+            .history-header { flex-direction: column; gap: 15px; }
+            .history-details-right { border-left: none; padding-left: 0; text-align: left; border-top: 1px solid #edf2f7; padding-top: 15px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-header">
+        <div class="logo">PRIME<span>A</span></div>
+        <button id="menu-toggle">☰</button>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>A</span></div>
+                <nav>
+                    <a href="teacher_dash.html">Dashboard</a>
+                    <a href="attendance.html" class="active">Attendance Register</a>
+                    <a href="assignments.html">Assignments</a>
+                    <a href="contact.html">Contact Admin</a>
+                </nav>
+            </div>
+            <div class="bottom-section">
+                <button type="button" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-flex">
+                    <div>
+                        <h1>Daily Register</h1>
+                        <p>Kalyan Branch • Offline Class</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="tab-container">
+                <button class="tab-btn active" id="btn-mark">📝 Mark Today</button>
+                <button class="tab-btn" id="btn-history">📅 View History</button>
+            </div>
+
+            <div id="section-mark">
+                <div class="controls-bar">
+                    <input type="date" id="attendance-date" class="date-input">
+                    <div>
+                        <span id="present-count" style="color:#2f855a; font-weight:bold;">0</span> Present | 
+                        <span id="absent-count" style="color:#c53030; font-weight:bold;">0</span> Absent
+                    </div>
+                    <button class="save-btn" id="save-attendance">Save Register</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Roll No.</th><th>Student Name</th><th>Status Action</th></tr>
+                        </thead>
+                        <tbody id="attendance-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="section-history" class="hidden">
+                <h2 class="section-title">Saved Records</h2>
+                <div id="history-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to end your session?</p>
+            <div class="modal-actions">
+                <button id="cancel-logout" class="btn-secondary">Cancel</button>
+                <button id="confirm-logout" class="btn-danger">Logout</button>
+            </div>
+        </div>
+    </div>
+    <script src="attendance_logic.js"></script>
+</body>
+</html>

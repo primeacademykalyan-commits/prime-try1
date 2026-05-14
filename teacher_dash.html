@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prime Academy | Teacher Portal</title>
+    <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="logo">PRIME<span>A</span></div>
+        <button id="menu-toggle">☰</button>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>ACADEMY</span></div>
+                <nav>
+                    <a href="teacher_dash.html" class="active">Dashboard</a>
+                    <a href="attendance.html">Attendance Register</a>
+                    <a href="assignments.html">Assignments</a>
+                    <a href="contact.html">Contact Admin</a>
+                </nav>
+            </div>
+            <div class="bottom-section">
+                <button type="button" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-flex">
+                    <div>
+                        <h1>Kalyan Branch</h1>
+                        <p>Teacher Portal • Offline Management</p>
+                    </div>
+                    <div class="current-date" id="display-date">Monday, May 11, 2026</div>
+                </div>
+            </header>
+
+            <!-- NEW: Admin Notice Board (Injected via JS) -->
+            <div id="admin-notice-container"></div>
+
+            <!-- Dashboard Body: Action Hub -->
+            <div class="dashboard-body">
+                <section class="action-grid">
+                    
+                    <div class="action-card primary" onclick="window.location.href='attendance.html'">
+                        <h3>📝 Daily Register</h3>
+                        <p>Mark offline attendance for today's physical sessions.</p>
+                        <button class="btn-primary-small">Open Register</button>
+                    </div>
+
+                    <div class="action-card primary" onclick="window.location.href='assignments.html'">
+                        <h3>HomeWork</h3>
+                        <p>Give todays HomeWork.</p>
+                        <button class="btn-primary-small">Open Assignments</button>
+                    </div>
+
+                    <div class="action-card primary" onclick="window.location.href=''">
+                        <h3>📞 Office Support</h3>
+                        <p>Contact Kalyan branch admin for inventory or technical issues.</p>
+                        <button class="btn-primary-small">Contact Admin</button>
+                    </div>
+
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to end your session?</p>
+            <div class="modal-actions">
+                <button id="cancel-logout" class="btn-secondary">Cancel</button>
+                <button id="confirm-logout" class="btn-danger">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="teacher.js"></script>
+</body>
+</html>

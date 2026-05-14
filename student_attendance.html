@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | Prime Academy</title>
+    <link rel="stylesheet" href="teacher.css">
+    <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+    <div class="mobile-header">
+        <div class="logo">PRIME<span>A</span></div>
+        <button id="menu-toggle">☰</button>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>A</span></div>
+                <nav>
+                    <a href="student_dash.html">Dashboard</a>
+                    <a href="student_attendance.html" class="active">My Attendance</a>
+                    <a href="student_assignments.html">My Assignments</a>
+                </nav>
+            </div>
+            <div class="bottom-section">
+                <button type="button" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-flex">
+                    <div>
+                        <h1>Attendance Report</h1>
+                        <p>Student: <span id="student-name-header" style="font-weight: 600; color: #0056b3;">Loading...</span> (ID: #<span id="student-id-header">---</span>)</p>
+                    </div>
+                    <div class="current-date" id="display-date">Loading date...</div>
+                </div>
+            </header>
+
+            <div class="summary-grid">
+                <div class="stat-card">
+                    <h3>TOTAL SESSIONS</h3>
+                    <p class="number" id="sum-total">0</p>
+                </div>
+                <div class="stat-card green-border">
+                    <h3>PRESENT</h3>
+                    <p class="number" id="sum-present" style="color: #2f855a;">0</p>
+                </div>
+                <div class="stat-card red-border">
+                    <h3>ABSENT</h3>
+                    <p class="number" id="sum-absent" style="color: #c53030;">0</p>
+                </div>
+            </div>
+
+            <section class="student-list-section">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <h2 style="font-size: 1.2rem;">Daily Log</h2>
+                    <select id="month-filter" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e0;">
+                        <option value="all">All Months</option>
+                    </select>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>DAY</th>
+                                <th>TOPIC COVERED</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-log">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="logout-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to end your session?</p>
+            <div class="modal-actions">
+                <button id="cancel-logout" class="btn-secondary">Cancel</button>
+                <button id="confirm-logout" class="btn-danger">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="student_attendance.js"></script>
+</body>
+</html>

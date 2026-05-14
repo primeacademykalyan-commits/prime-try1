@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prime Academy | Staff Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Card -->
+    <div class="card" id="login-section">
+        <div class="logo">PRIME<span>ACADEMY</span></div>
+        <h2>Portal Login</h2>
+        
+        <form id="login-form">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">Login</button>
+            
+            <p id="error-msg" class="error-text hidden">Invalid username or password!</p>
+            
+            <!-- Testing Credentials Helper -->
+            <div class="test-credentials">
+                <p><strong>Test Accounts:</strong></p>
+                <p>Teacher: <code>teacher</code> / <code>123</code></p>
+                <p>Admin: <code>admin</code> / <code>123</code></p>
+            </div>
+
+            <p class="footer-text">NEW HERE? <span id="to-about"><a href="about_us.html" target="_blank" rel="noopener noreferrer">CLICK ME!</a></span></p>
+        </form>
+    </div>
+
+    <!-- About / Contact Section -->
+    <div class="card hidden" id="about-section">
+        <h2>Staff Access Only</h2>
+        <p>This portal is restricted to Teachers and Administrators of the Kalyan Branch.</p>
+        <p>If you need credentials, please contact the main office.</p>
+        <button class="btn-outline" id="to-login">Back to Login</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

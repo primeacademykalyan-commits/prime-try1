@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contact Office | Prime Academy</title>
+    <link rel="stylesheet" href="teacher.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-form-card, .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e7f1ff;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #718096;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #0056b3;
+            background: #ffffff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Office Info Card Styling */
+        .info-card h3 { color: #1a202c; margin-bottom: 15px; font-size: 1.1rem; }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .info-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .info-icon { font-size: 1.2rem; }
+        .info-text h4 { color: #2d3748; font-size: 0.9rem; margin-bottom: 3px; }
+        .info-text p { color: #718096; font-size: 0.85rem; line-height: 1.4; }
+
+        /* Success Message Alert */
+        .alert-success {
+            display: none;
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border: 1px solid #9ae6b4;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-header">
+        <div class="logo">PRIME<span>A</span></div>
+        <button id="menu-toggle">☰</button>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="top-section">
+                <div class="logo">PRIME<span>A</span></div>
+                <nav>
+                    <a href="teacher_dash.html">Dashboard</a>
+                    <a href="attendance.html">Attendance Register</a>
+                    <a href="assignments.html">Assignments</a>
+                    <a href="contact.html" class="active">Contact Admin</a>
+                </nav>
+            </div>
+            <div class="bottom-section">
+                <button type="button" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-flex">
+                    <div>
+                        <h1>Office Support</h1>
+                        <p>Submit requests to the Kalyan Branch Administration</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="contact-grid">
+                
+                <!-- Contact Form -->
+                <section class="contact-form-card">
+                    <div id="success-message" class="alert-success">
+                        ✅ Your request has been sent to the admin office!
+                    </div>
+
+                    <form id="contact-admin-form">
+                        <div class="form-group">
+                            <label>Request Type</label>
+                            <select id="request-type" required>
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="stationery">Stationery / Print Material Request</option>
+                                <option value="technical">Technical Issue (Projector/Mic)</option>
+                                <option value="leave">Leave Application</option>
+                                <option value="schedule">Schedule Change Request</option>
+                                <option value="other">Other / General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" id="request-subject" placeholder="e.g., Need 50 copies of Math Vectors Worksheet" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Message / Details</label>
+                            <textarea id="request-message" placeholder="Please describe your request in detail..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="tool-btn" style="background: #0056b3; color: white; pointer-events: auto; font-size: 1rem;">
+                            Send Message to Admin
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Office Info Sidebar -->
+                <section class="info-card">
+                    <h3>Branch Contact Info</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>Physical Office</h4>
+                            <p>Kalyan Branch, Room 101<br>Ground Floor</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <h4>Phone Support</h4>
+                            <p>Admin Desk: Ext. 201<br>Emergency: +91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🕒</div>
+                        <div class="info-text">
+                            <h4>Office Hours</h4>
+                            <p>Mon - Sat: 9:00 AM - 6:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Logout Modal -->
+    <div id="logout-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to end your session?</p>
+            <div class="modal-actions">
+                <button id="cancel-logout" class="btn-secondary">Cancel</button>
+                <button id="confirm-logout" class="btn-danger">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="contact.js"></script>
+</body>
+</html>
